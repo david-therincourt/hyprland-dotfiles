@@ -5,7 +5,26 @@ hl.window_rule({
   match = { class = "^(xdg-desktop-portal-gtk)$" },
   float  = true,
   center = true,
-  size   = "(monitor_w*0.4) (monitor_h*0.6)",
+  size   = "(monitor_w*0.3) (monitor_h*0.6)",
+})
+
+-- Unison : fenêtre principale flottante et centrée
+hl.window_rule({
+    name   = "unison-flottant",
+    match  = { class = "^(unison-gtk)$", title = "^(Unison)$" },
+    float  = true,
+    center = true,
+    size   = "(monitor_w*0.3) (monitor_h*0.6)",
+})
+
+-- Dialogue de choix du profil : plus petit, centré, garde le focus
+hl.window_rule({
+    name         = "unison-profil",
+    match        = { class = "^(unison-gtk)$", title = "^(Profile Selection)$" },
+    float        = true,
+    center       = true,
+    size         = "(monitor_w*0.2) (monitor_h*0.4)",
+    stay_focused = true,
 })
 
 -- Spotify : espace spécial dédié, flottant, centré
@@ -15,6 +34,15 @@ hl.window_rule({
   workspace = "special:spotify",
   float     = true,
   size      = { 1600, 1000 },
+  center    = true,
+})
+
+-- Planify : flottant, centré
+hl.window_rule({
+  name  = "planify-flottant",
+  match = { class = "^(io\\.github\\.alainm23\\.planify)$" },
+  float     = true,
+  size      = { 1400, 1000 },
   center    = true,
 })
 
@@ -45,3 +73,5 @@ hl.window_rule({
   center     = true,
   dim_around = true,
 })
+
+

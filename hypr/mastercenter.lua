@@ -22,6 +22,8 @@
 -- • extend <dir>    : le centre recouvre la colonne de droite (ou de gauche),
 --                     dont les fenêtres passent de l'autre côté. Direction
 --                     opposée → retour à la normale, fenêtres remises en place.
+-- • park            : mémorise la place de la fenêtre active ; quand elle
+--                     revient en tiling, elle la reprend (utilisé par Super + B).
 -- • flip            : inverse les colonnes gauche et droite, chaque fenêtre
 --                     garde sa ligne (relancé → retour à l'état initial).
 -- • resize <dir>    : redimensionne la fenêtre active (centre compris) :
@@ -59,6 +61,7 @@ end
 
 local states = {}            -- un état par bureau occupé
 local state = new_state()    -- état du bureau en cours de traitement
+local parked = {}            -- place mémorisée des fenêtres sorties par « park »
 
 -- Retrouve l'état du bureau d'après ses fenêtres (celui qui en contient le plus)
 local function select_state(ctx)
@@ -238,7 +241,22 @@ local function sync(ctx)
     for _, target in ipairs(ctx.targets) do
         local id = target_id(target)
         if not locate(id) then
-            if not state.center then
+            if parked[id] then
+                -- fenêtre qui revient (park) : elle reprend sa place
+                local p = parked[id]
+                parked[id] = nil
+                if p.where == "center" then
+                    if state.center then to_side(state.center) end
+                    set_center(id)
+                else
+                    local name = p.where
+                    if state.extend == name then        -- colonne recouverte : l'autre
+                        name = name == "left" and "right" or "left"
+                    end
+                    local col = column(name)
+                    table.insert(col, math.min(p.idx, #col + 1), id)
+                end
+            elseif not state.center then
                 state.center = id
             elseif state.new_on_center then
                 to_side(state.center)              -- l'ancien centre passe sur le côté
@@ -451,6 +469,11 @@ hl.layout.register("mastercenter", {
             end
             state.pending = {}
 
+        ---------------------------------------------------- park
+        -- mémorise la place de la fenêtre active avant qu'elle quitte le bureau
+        elseif command == "park" then
+            if where then parked[id] = { where = where, idx = i } end
+
         ---------------------------------------------------- flip
         -- inverse les colonnes gauche et droite (ordre vertical conservé)
         elseif command == "flip" then
@@ -489,7 +512,7 @@ hl.layout.register("mastercenter", {
             end
 
         else
-            return "mastercenter: attendu swapmaster, move <dir>, split, extend <dir>, resize <dir> ou flip"
+            return "mastercenter: attendu swapmaster, move <dir>, split, extend <dir>, resize <dir>, flip ou park"
         end
 
         return true
