@@ -49,7 +49,8 @@ local function new_state()
         extend = nil,        -- nil | "left" | "right" : colonne recouverte par le centre
         moved = nil,         -- fenêtres déplacées par « extend » (pour les remettre)
         new_on_center = true, -- true : une nouvelle fenêtre prend toujours le centre
-        keep_empty = true,   -- true : le centre reste vide quand sa fenêtre se ferme
+        keep_empty = false,  -- false : centre fermé → la dernière fenêtre de la pile le reprend
+                             -- true  : le centre reste vide quand sa fenêtre se ferme
         opener = "right",    -- côté de la 2ᵉ fenêtre (la première de côté)
         first = "left",      -- ensuite, côté prioritaire à égalité : "left" ou "right"
         single_full = false, -- true : une fenêtre seule occupe tout l'écran
@@ -194,11 +195,21 @@ local function sync(ctx)
     end
     state.history = h
 
-    -- centre vide : on le laisse vide (keep_empty), sinon on promeut la
-    -- première fenêtre du côté prioritaire, puis de l'autre
+    -- centre vide : on le laisse vide (keep_empty), sinon on y remet la
+    -- dernière fenêtre passée au centre (pile), à défaut la première d'un côté
     if not state.center and not state.keep_empty then
         local a, b = sides()
-        if #a > 0 then
+        local prev
+        for _, h_id in ipairs(state.history) do
+            local col_name, k = locate(h_id)
+            if col_name == "left" or col_name == "right" then prev = h_id; break end
+        end
+        if prev then
+            local col_name, k = locate(prev)
+            table.remove(column(col_name), k)
+            forget(prev)
+            state.center = prev
+        elseif #a > 0 then
             state.center = table.remove(a, 1)
         elseif #b > 0 then
             state.center = table.remove(b, 1)

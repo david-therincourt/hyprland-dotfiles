@@ -74,4 +74,12 @@ hl.window_rule({
   dim_around = true,
 })
 
+hl.window_rule({
+  name = "imprimantes",
+  match = { class = ".*system-config-printer.*" },
+  float = true,
+  center = true,
+  size = { 800, 600 },
+})
+
 

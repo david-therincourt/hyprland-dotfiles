@@ -45,6 +45,7 @@ local radio       = "~/.config/hypr/radio.sh"
 local spotify     = "flatpak run com.spotify.Client"
 local claude      = "claude-desktop"
 local planify     = "flatpak run io.github.alainm23.planify"
+local dock        = "quickshell -c dock"
 
 -------------------
 ---- AUTOSTART ----
@@ -63,6 +64,8 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("systemctl --user start hyprpolkitagent")  -- demandes de mot de passe admin
   hl.exec_cmd("nm-applet --indicator")                   -- réseau dans la barre
   hl.exec_cmd("wl-paste --watch cliphist store")         -- historique du presse-papiers
+  hl.exec_cmd("hypridle")  --mise en veille écran
+  hl.exec_cmd(dock)
   hl.exec_cmd("busctl call org.freedesktop.Accounts /org/freedesktop/Accounts/User$(id -u) org.freedesktop.Accounts.User SetSession s gnome") -- GDM à Gnome par défaut
 end)
 
@@ -149,6 +152,11 @@ hl.config({
 
     animations = {
         enabled = true,
+    },
+    
+    misc = {
+        key_press_enables_dpms  = true,
+        mouse_move_enables_dpms = true,
     },
 })
 
@@ -281,7 +289,7 @@ hl.gesture({
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())   -- fermer la fenêtre
-hl.bind(mainMod .. " + BackSpace", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+hl.bind(mainMod .. " + SHIFT + BackSpace", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))          -- Menu (Fuzzel)
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(terminal))      -- Terminal Kitty
@@ -309,6 +317,13 @@ hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
+hl.bind(mainMod .. " + Tab", hl.dsp.focus({ last = true }))    -- Revenir à la dernière fenêtre utilisée
+
+hl.bind(mainMod .. " + SHIFT + Tab", function()
+    hl.dispatch(hl.dsp.window.cycle_next({ floating = true }))   -- prochaine fenêtre flottante
+    hl.dispatch(hl.dsp.window.bring_to_top())                    -- la mettre au premier plan
+end)
+
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 -- AZERTY : les chiffres sont en Maj, on utilise donc les codes physiques des touches
@@ -325,7 +340,7 @@ hl.bind("Print",           hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))   
 hl.bind("SHIFT + Print",   hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))     -- zone → annotation
 
 -- Redimensionner la fenêtre active : Super + Maj + flèches
-local pas = 200
+local pas = 100
 for _, d in ipairs({ "left", "right", "up", "down" }) do
     local dx = (d == "right" and pas) or (d == "left" and -pas) or 0
     local dy = (d == "down"  and pas) or (d == "up"   and -pas) or 0
@@ -404,38 +419,7 @@ hl.bind(mainMod .. " + V", function()
     end
 end)
 
--- Super + B : fenêtre flottante au premier plan, bureau derrière flouté
-local flou_retour = {}   -- bureau d'origine et état flottant de chaque fenêtre
-hl.bind(mainMod .. " + B", function()
-    local w = hl.get_active_window()
-    if not w then return end
-    local cle = w.address or w.stable_id
-    local ws  = w.workspace
-    if ws and ws.name == "special:flou" then
-        local r = flou_retour[cle] or {}
-        hl.dispatch(hl.dsp.window.move({ workspace = r.ws or "e+0" }))   -- d'abord revenir…
-        if not r.float then
-            hl.dispatch(hl.dsp.window.float({ action = "toggle" }))      -- …puis retour au tiling
-        end
-        flou_retour[cle] = nil
-    else
-        flou_retour[cle] = { ws = ws and ws.id, float = w.floating }
-        hl.dispatch(hl.dsp.layout("park"))                               -- mémoriser sa place
-        if not w.floating then
-            hl.dispatch(hl.dsp.window.float({ action = "toggle" }))      -- flottante avant de partir
-        end
-        hl.dispatch(hl.dsp.window.move({ workspace = "special:flou" }))
-        local m = hl.get_active_monitor()
-        if m then
-            hl.dispatch(hl.dsp.window.resize({
-                x = math.floor(m.width  * 0.6),
-                y = math.floor(m.height * 0.9),
-                relative = false,
-            }))
-        end
-        hl.dispatch(hl.dsp.window.center())
-    end
-end)
+
 
 
 -- Bureau précédent / suivant : Ctrl + Alt + ← / →

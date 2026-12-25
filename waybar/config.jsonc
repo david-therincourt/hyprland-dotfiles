@@ -9,7 +9,7 @@
   "modules-left":   ["custom/menu", "hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock"],
   "modules-right":  ["custom/radio", "idle_inhibitor", "pulseaudio", "network", "power-profiles-daemon",
-                     "cpu", "memory", "temperature", "tray", "custom/power"],
+                     "cpu", "memory", "temperature", "custom/imprimante", "tray", "custom/power"],
 
   // Bouton menu des applications
   "custom/menu": {
@@ -79,6 +79,17 @@
   "temperature": { "format": "{temperatureC}°C ", "critical-threshold": 80 },
 
   "tray": { "spacing": 8 },
+  
+  
+  // Imprimante (scripts ~/.config/waybar/scripts/imprimante*.sh)
+  "custom/imprimante": {
+    "exec": "~/.config/waybar/imprimante.sh",
+    "return-type": "json",
+    "interval": 5,
+    "signal": 9,
+    "on-click": "~/.config/waybar/imprimante-menu.sh",
+    "on-click-right": "system-config-printer"
+  },
 
   // Radio en cours (script ~/.config/hypr/radio.sh)
   "custom/radio": {

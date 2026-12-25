@@ -16,7 +16,7 @@ window#waybar {
 
 #custom-menu, #workspaces, #window, #clock, #idle_inhibitor, #pulseaudio,
 #network, #power-profiles-daemon, #cpu, #memory, #temperature, #tray,
-#custom-power, #custom-radio {
+#custom-power, #custom-radio , #custom-imprimante {
   padding: 0 10px;
   margin: 3px 0;
   border-radius: 8px;
@@ -62,3 +62,9 @@ window#waybar.empty #window { background: transparent; padding: 0; }
 #temperature.critical { background: #e64553; color: #ffffff; }
 #custom-power       { color: #f38ba8; }
 #custom-radio       { color: #94e2d5; }
+
+/* Imprimante */
+#custom-imprimante        { color: #89dceb; }                       /* au repos */
+#custom-imprimante.occupe { background: #1e88a8; color: #ffffff; }  /* impression en cours */
+#custom-imprimante.pause  { background: #f9e2af; color: #313244; }  /* en pause */
+#custom-imprimante.erreur { background: #e64553; color: #ffffff; }  /* CUPS arrêté */
