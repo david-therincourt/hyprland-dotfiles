@@ -74,9 +74,28 @@ hl.window_rule({
   dim_around = true,
 })
 
+-- Fenêtre de paramétrage des imprimantes
 hl.window_rule({
   name = "imprimantes",
   match = { class = ".*system-config-printer.*" },
+  float = true,
+  center = true,
+  size = { 800, 600 },
+})
+
+-- Fenêtre de paramétrage des interfaces réseau
+hl.window_rule({
+  name = "reseaux",
+  match = { class = ".*nm-connection-editor.*" },
+  float = true,
+  center = true,
+  size = { 800, 600 },
+})
+
+-- Fenêtre de paramétrage des entrées/sorties audio
+hl.window_rule({
+  name = "pulseaudio",
+  match = { class = ".*org.pulseaudio.pavucontrol.*" },
   float = true,
   center = true,
   size = { 800, 600 },
