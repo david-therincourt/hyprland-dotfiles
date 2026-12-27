@@ -37,6 +37,7 @@ hl.window_rule({
   center    = true,
 })
 
+
 -- Planify : flottant, centré
 hl.window_rule({
   name  = "planify-flottant",
@@ -100,5 +101,16 @@ hl.window_rule({
   center = true,
   size = { 800, 600 },
 })
+
+-- Fenêtre Gnome System Monitor
+hl.window_rule({
+  name = "systemMonitor",
+  match = { class = ".*org.gnome.SystemMonitor.*" },
+  float = true,
+  center = true,
+  size = { 1000, 1000 },
+})
+
+
 
 

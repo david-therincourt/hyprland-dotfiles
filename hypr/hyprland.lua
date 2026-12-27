@@ -37,15 +37,17 @@ hl.monitor({
 -- Set programs that you use
 local terminal    = "kitty"
 local fileManager = "nautilus"
-local menu        = "fuzzel"   -- hyprlauncher n'est pas installé
+--local menu        = "fuzzel"   -- hyprlauncher n'est pas installé
+local menu        = "qs -c barre ipc call lanceur basculer"   -- hyprlauncher n'est pas installé
 local mail        = "flatpak run org.mozilla.thunderbird_esr"
 local sync        = "unison-gtk"   -- synchronisation de fichiers
 local browser     = "chromium"
-local radio       = "~/.config/hypr/radio.sh"
+--local radio       = "~/.config/hypr/radio.sh"
 local spotify     = "flatpak run com.spotify.Client"
 local claude      = "claude-desktop"
 local planify     = "flatpak run io.github.alainm23.planify"
-local dock        = "quickshell -c dock"
+--local dock        = "quickshell -c dock"
+local barre       = "qs -c barre -n"
 
 -------------------
 ---- AUTOSTART ----
@@ -58,14 +60,12 @@ local dock        = "quickshell -c dock"
 --
 hl.on("hyprland.start", function ()
   hl.exec_cmd("hyprpaper")
-  hl.exec_cmd("waybar")                                  -- barre
   hl.exec_cmd("mako")                                    -- notifications
   hl.exec_cmd("hypridle")                                -- veille / verrouillage
   hl.exec_cmd("systemctl --user start hyprpolkitagent")  -- demandes de mot de passe admin
-  hl.exec_cmd("nm-applet --indicator")                   -- réseau dans la barre
   hl.exec_cmd("wl-paste --watch cliphist store")         -- historique du presse-papiers
   hl.exec_cmd("hypridle")  --mise en veille écran
-  hl.exec_cmd(dock)
+  hl.exec_cmd(barre)                                     -- quickshell barre
   hl.exec_cmd("busctl call org.freedesktop.Accounts /org/freedesktop/Accounts/User$(id -u) org.freedesktop.Accounts.User SetSession s gnome") -- GDM à Gnome par défaut
 end)
 
@@ -291,14 +291,12 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())   -- fermer la fenêtre
 hl.bind(mainMod .. " + SHIFT + BackSpace", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))          -- Menu (Fuzzel)
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))          -- Menu
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(terminal))      -- Terminal Kitty
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))   -- File management
 
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(mail))          -- Mail Thunderbird
---hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(browser))       -- Web browser
-hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd(spotify))       -- Spotify
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(radio))         -- Web radio
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(browser))       -- Web browser
 hl.bind(mainMod .. " + U", hl.dsp.exec_cmd(sync))          -- Sync files Unison
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd(claude))        -- Claude Desktop
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(planify))       -- Planify (tâches)
@@ -340,7 +338,7 @@ hl.bind("Print",           hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))   
 hl.bind("SHIFT + Print",   hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))     -- zone → annotation
 
 -- Redimensionner la fenêtre active : Super + Maj + flèches
-local pas = 100
+local pas = 50
 for _, d in ipairs({ "left", "right", "up", "down" }) do
     local dx = (d == "right" and pas) or (d == "left" and -pas) or 0
     local dy = (d == "down"  and pas) or (d == "up"   and -pas) or 0
@@ -384,8 +382,8 @@ end
 -- Example special workspace (scratchpad)
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
-hl.bind(mainMod .. " + Y", hl.dsp.workspace.toggle_special("spotify"))
-hl.bind(mainMod .. " + SHIFT + Y", hl.dsp.window.move({ workspace = "special:spotify" }))
+--hl.bind(mainMod .. " + Y", hl.dsp.workspace.toggle_special("spotify"))
+--hl.bind(mainMod .. " + SHIFT + Y", hl.dsp.window.move({ workspace = "special:spotify" }))
 hl.bind(mainMod .. " + T", hl.dsp.workspace.toggle_special("thunderbird"))
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.window.move({ workspace = "special:thunderbird" }))
 hl.bind(mainMod .. " + G", hl.dsp.workspace.toggle_special("thunderbird-edit"))
