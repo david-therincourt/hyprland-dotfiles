@@ -60,7 +60,7 @@ local barre       = "qs -c barre -n"
 --
 hl.on("hyprland.start", function ()
   hl.exec_cmd("hyprpaper")
-  hl.exec_cmd("mako")                                    -- notifications
+--hl.exec_cmd("mako")                                    -- notifications
   hl.exec_cmd("hypridle")                                -- veille / verrouillage
   hl.exec_cmd("systemctl --user start hyprpolkitagent")  -- demandes de mot de passe admin
   hl.exec_cmd("wl-paste --watch cliphist store")         -- historique du presse-papiers

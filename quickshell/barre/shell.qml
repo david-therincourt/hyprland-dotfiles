@@ -13,6 +13,7 @@ import QtQuick
 import QtQuick.Layouts
 
 ShellRoot {
+    Bulles {}                               // notifications, sur l'écran actif
     Lanceur { id: lanceur }                 // un seul pour tous les écrans
 
     Variants {
@@ -38,6 +39,7 @@ ShellRoot {
             MenuVeille { id: menuVeille; screen: barre.modelData }
             MenuClavier { id: menuClavier; screen: barre.modelData }
             MenuSouris { id: menuSouris; screen: barre.modelData }
+            MenuNotifications { id: menuNotifications; screen: barre.modelData }
             MenuPower { id: menuPower; screen: barre.modelData }
 
             // -------------------------------------------- gauche
@@ -107,6 +109,7 @@ ShellRoot {
                     onReseauDemande: x => { menuReseau.centreX = x; menuReseau.ouvert = true }
                 }
                 Tray { visible: !vide; fenetre: barre }
+                Cloche { onMenuDemande: x => { menuNotifications.centreX = x; menuNotifications.ouvert = true } }
                 BlocIcone { icone: "power"; couleur: Theme.power; onClique: menuPower.ouvert = true }
             }
         }

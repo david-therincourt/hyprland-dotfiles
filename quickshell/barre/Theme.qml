@@ -39,6 +39,7 @@ Singleton {
     readonly property color imprimante: "#89dceb"   // au repos
     readonly property color pause:    "#f9e2af"     // fond de la pastille : imprimante en pause
     readonly property color reseau:   "#89b4fa"
+    readonly property color notification: "#f9e2af" // cloche, quand il y a du nouveau
     readonly property color power:    "#f38ba8"
     readonly property color minuteur: "#fab387"
 

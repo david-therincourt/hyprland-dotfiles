@@ -31,7 +31,8 @@ Les icônes de la barre sont dessinées dans `Icone.qml` : aucune Nerd Font n'es
 | Configuration de l'imprimante | `system-config-printer` | `MenuImprimante.qml` | Ligne grisée dans le menu |
 | Agenda | `gnome-calendar` | `MenuHorloge.qml` | Ligne grisée dans le menu |
 | Rendez-vous du calendrier | `evolution-data-server`, `gir1.2-ecal-2.0`, `python3`, `python3-gi` | `evenements.py`, `Evenements.qml` | Message en rouge sous le calendrier |
-| Notification du minuteur | `libnotify-bin` et un service de notifications (`mako-notifier` ou `dunst`) | `Minuteur.qml` | La pastille devient quand même rouge |
+| Notifications | aucun (la barre remplace `mako` et `dunst`) | `Notifs.qml`, `Cloche.qml`, `Bulles.qml`, `CarteNotification.qml`, `MenuNotifications.qml` | |
+| Alertes du minuteur et des batteries | `libnotify-bin` | `Minuteur.qml`, `Logitech.qml` | Pas de notification, les pastilles deviennent quand même rouges |
 | Son du minuteur | `pipewire-bin`, `sound-theme-freedesktop` | `Minuteur.qml` | Fin silencieuse |
 | Clavier et souris Logitech | `solaar`, `upower` | `Logitech.qml`, `Peripherique.qml`, `SegmentLogitech.qml`, `MenuClavier.qml`, `MenuSouris.qml` | Icônes grises, menus sans réglages |
 | Verrouillage | `hyprlock` | `MenuPower.qml` | « Verrouiller » est sans effet |
@@ -60,11 +61,7 @@ sudo apt install -t trixie-backports hyprlock hypridle
 
 `nm-applet` n'a plus besoin d'être lancé, mais gardez `network-manager-gnome` pour `nm-connection-editor`. Si ce paquet est introuvable, essayez `nm-connection-editor` : le nom change selon la version de Debian.
 
-Pour les notifications, installez **un seul** service, et seulement si `notify-send "Test"` n'affiche rien :
-
-```bash
-sudo apt install mako-notifier
-```
+La barre reçoit elle-même les notifications : `mako` et `dunst` ne doivent pas tourner en même temps. Si l'un d'eux est actif, le menu de la cloche propose de le remplacer.
 
 ## Droits
 
