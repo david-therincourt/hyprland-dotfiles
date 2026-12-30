@@ -26,6 +26,7 @@ Singleton {
     readonly property color survol:   "#33cdd6f4"
 
     // une couleur par module
+    readonly property color message:  "#89b4fa"     // Signal : nombre de nouveaux messages
     readonly property color spotify:  "#1ed760"
     readonly property color radio:    "#94e2d5"
     readonly property color volume:   "#f9e2af"

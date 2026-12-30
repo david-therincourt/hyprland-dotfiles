@@ -42,6 +42,7 @@ Image {
         "copie": "M9 9h11v11h-11z M15 9v-5h-11v11h5",
         "clavier": "M2 6h20v12h-20z M6 10h.01 M10 10h.01 M14 10h.01 M18 10h.01 M7 14h10",
         "souris": "M12 3a6 6 0 0 1 6 6v6a6 6 0 0 1 -12 0v-6a6 6 0 0 1 6 -6z M12 7v4",
+        "message": "M4 5h16v11h-9l-5 4v-4h-2z",
         "cloche": "M5 17h14l-2 -3v-4a5 5 0 0 0 -10 0v4z M10 20a2 2 0 0 0 4 0",
         "clocheBarree": "M5 17h14l-2 -3v-4a5 5 0 0 0 -10 0v4z M10 20a2 2 0 0 0 4 0 M4 3l16 18",
         "moins": "M5 12h14",

@@ -13,6 +13,8 @@ Singleton {
     readonly property int bullesMaxi: 3
     readonly property int historiqueMaxi: 50
 
+    signal recue(var n)                         // nouvelle notification
+
     // ------------------------------------------------------------ réception
     NotificationServer {
         id: serveur
@@ -26,6 +28,7 @@ Singleton {
             if (n.transient && notifs.silencieux && !notifs.urgente(n)) return
             n.tracked = true
             notifs.annoncer(n)
+            notifs.recue(n)
         }
     }
     // une application peut modifier une notification déjà affichée (téléchargement, morceau suivant…)
@@ -47,7 +50,7 @@ Singleton {
         connus[n.id] = { t: Date.now(), lu: menuOuvert }
         memoire.infos = JSON.stringify(connus)
 
-        if (!menuOuvert && (!silencieux || urgente(n))) {
+        if (!menuOuvert && (urgente(n) || (!silencieux && !muettes.some(m => vientDe(n, m))))) {
             const ids = [n.id, ...idsBulles.filter(i => i !== n.id)], chassees = []
             // trop de bulles : la plus ancienne non urgente s'efface
             while (ids.length > bullesMaxi) {
@@ -147,6 +150,25 @@ Singleton {
         property int silence: 0
         property real finSilence: 0
         onReloaded: notifs.verifierSilence()
+    }
+
+    // ------------------------------------------------------------ applications sans bulle
+    // conservé d'une session à l'autre : ~/.local/state/quickshell/by-shell/<id>/notifications.json
+    property var muettes: []                    // mots en minuscules, ex. ["signal"]
+    function vientDe(n, mot) {
+        return (n.desktopEntry + " " + n.appName).toLowerCase().split(/[^a-z0-9]+/).includes(mot)
+    }
+    function regler(mot, muette) {
+        muettes = [...muettes.filter(m => m !== mot), ...(muette ? [mot] : [])]
+        fichier.setText(JSON.stringify({ muettes: muettes }))
+    }
+    FileView {
+        id: fichier
+        path: Quickshell.statePath("notifications.json")
+        printErrors: false                      // le fichier n'existe pas au premier lancement
+        onLoaded: {
+            try { notifs.muettes = JSON.parse(text())?.muettes ?? [] } catch (e) { notifs.muettes = [] }
+        }
     }
 
     // ------------------------------------------------------------ autre service encore actif ?

@@ -55,7 +55,7 @@ hl.window_rule({
     class         = "^(org\\.mozilla\\.thunderbird.*|thunderbird)$",
     initial_title = "^Mozilla Thunderbird$",
   },
-  workspace = "special:thunderbird",
+  workspace = "special:mail",
   float     = true,
   size      = { 2000, 1280 },
   center    = true,
@@ -68,7 +68,7 @@ hl.window_rule({
     class         = "^(org\\.mozilla\\.thunderbird.*|thunderbird)$",
     initial_title = "^Rédaction du message$",
   },
-  workspace  = "special:thunderbird-edit",
+  workspace  = "special:mail-edit",
   float      = true,
   size       = { 1200, 900 },
   center     = true,
@@ -109,6 +109,14 @@ hl.window_rule({
   float = true,
   center = true,
   size = { 1000, 1000 },
+})
+
+-- Calculatrice : flottante, centrée
+hl.window_rule({
+  name   = "calculatrice",
+  match  = { class = "^(org\\.gnome\\.Calculator)$" },
+  float  = true,
+  center = true,
 })
 
 

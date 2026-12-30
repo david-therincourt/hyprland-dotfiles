@@ -37,17 +37,17 @@ hl.monitor({
 -- Set programs that you use
 local terminal    = "kitty"
 local fileManager = "nautilus"
---local menu        = "fuzzel"   -- hyprlauncher n'est pas installé
-local menu        = "qs -c barre ipc call lanceur basculer"   -- hyprlauncher n'est pas installé
+local markdown    = "marktext"
+local texteditor  = "gnome-text-editor"
 local mail        = "flatpak run org.mozilla.thunderbird_esr"
-local sync        = "unison-gtk"   -- synchronisation de fichiers
+local sync        = "unison-gtk" 
 local browser     = "chromium"
---local radio       = "~/.config/hypr/radio.sh"
 local spotify     = "flatpak run com.spotify.Client"
 local claude      = "claude-desktop"
+local agenda      = "gnome-calendar"
 local planify     = "flatpak run io.github.alainm23.planify"
---local dock        = "quickshell -c dock"
-local barre       = "qs -c barre -n"
+local barre       = "qs -c barre -n"                          -- Barre quickshell
+local menu        = "qs -c barre ipc call lanceur basculer"   -- Lancer le menu seul
 
 -------------------
 ---- AUTOSTART ----
@@ -60,13 +60,16 @@ local barre       = "qs -c barre -n"
 --
 hl.on("hyprland.start", function ()
   hl.exec_cmd("hyprpaper")
---hl.exec_cmd("mako")                                    -- notifications
   hl.exec_cmd("hypridle")                                -- veille / verrouillage
   hl.exec_cmd("systemctl --user start hyprpolkitagent")  -- demandes de mot de passe admin
   hl.exec_cmd("wl-paste --watch cliphist store")         -- historique du presse-papiers
-  hl.exec_cmd("hypridle")  --mise en veille écran
   hl.exec_cmd(barre)                                     -- quickshell barre
   hl.exec_cmd("busctl call org.freedesktop.Accounts /org/freedesktop/Accounts/User$(id -u) org.freedesktop.Accounts.User SetSession s gnome") -- GDM à Gnome par défaut
+  hl.exec_cmd("gsettings set org.gnome.desktop.wm.preferences button-layout ':'")   -- pas de boutons de fenêtre
+end)
+
+hl.on("hyprland.shutdown", function()
+  os.execute([[gsettings set org.gnome.desktop.wm.preferences button-layout "appmenu:minimize,maximize,close"]])
 end)
 
 
@@ -108,7 +111,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.config({
     general = {
         gaps_in  = 5,
-        gaps_out = 8, 20, 20, 20,
+        gaps_out = 8,
         border_size = 4,
         col = {
             active_border   = { colors = {"rgba(00d7ffff)", "rgba(ff5fd7ff)"}, angle = 45 },
@@ -289,21 +292,23 @@ hl.gesture({
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())   -- fermer la fenêtre
+
+
+
 hl.bind(mainMod .. " + SHIFT + BackSpace", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))          -- Menu
-hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(terminal))      -- Terminal Kitty
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))   -- File management
+hl.bind("Menu", hl.dsp.exec_cmd("gnome-terminal"))   -- remplacez par votre application
 
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(mail))          -- Mail Thunderbird
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(browser))       -- Web browser
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(menu))          -- Menu
+hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(terminal))      -- Terminal
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))   -- File management
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(markdown))      -- Marktext
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(texteditor))    -- Text editor
+hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd(browser))       -- Web browser
 hl.bind(mainMod .. " + U", hl.dsp.exec_cmd(sync))          -- Sync files Unison
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd(claude))        -- Claude Desktop
+hl.bind(mainMod .. " + O", hl.dsp.exec_cmd(agenda))        -- Agenda
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(planify))       -- Planify (tâches)
-
-
---hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))   -- dwindle only
-hl.bind(mainMod .. " + N", hl.dsp.window.pseudo())         -- Pseudo window
 
 -- Inversion colonnes gauche/droite
 hl.bind(mainMod .. " + code:94",         hl.dsp.layout("flip"))   -- touche < >
@@ -326,7 +331,7 @@ end)
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 -- AZERTY : les chiffres sont en Maj, on utilise donc les codes physiques des touches
 -- (code:10 = touche « & / 1 » … code:19 = touche « à / 0 »)
-for i = 1, 10 do
+for i = 1, 9 do
     local key = "code:" .. (i + 9)
     hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i}))
     hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
@@ -334,15 +339,16 @@ end
 
 -- Verrouillage et captures d'écran
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
-hl.bind("Print",           hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))         -- zone → presse-papiers
-hl.bind("SHIFT + Print",   hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))     -- zone → annotation
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))   -- zone → presse-papiers
+--hl.bind("Print",           hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))         -- zone → presse-papiers
+--hl.bind("SHIFT + Print",   hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))     -- zone → annotation
 
 -- Redimensionner la fenêtre active : Super + Maj + flèches
 local pas = 50
 for _, d in ipairs({ "left", "right", "up", "down" }) do
     local dx = (d == "right" and pas) or (d == "left" and -pas) or 0
     local dy = (d == "down"  and pas) or (d == "up"   and -pas) or 0
-    hl.bind(mainMod .. " + SHIFT + " .. d, function()
+    hl.bind(mainMod .. " + CTRL + " .. d, function()
         local w = hl.get_active_window()
         if w and w.floating then
             hl.dispatch(hl.dsp.window.resize({ x = dx, y = dy, relative = true }))
@@ -351,6 +357,9 @@ for _, d in ipairs({ "left", "right", "up", "down" }) do
         end
     end, { repeating = true })
 end
+
+--hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))   -- dwindle only
+hl.bind(mainMod .. " + S", hl.dsp.window.pseudo())         -- Pseudo window
 
 -- Redimensionnement de la fenetre master
 hl.bind(mainMod .. " + ALT + right", hl.dsp.layout("extend right"))
@@ -371,25 +380,24 @@ if pcall(require, "mastercenter") then
     hl.bind(mainMod .. " + Return",      hl.dsp.layout("swapmaster"))
     hl.bind(mainMod .. " + D",           hl.dsp.layout("split"))   -- réserver une place sous la fenêtre
     for _, d in ipairs(directions) do
-        hl.bind(mainMod .. " + CTRL + " .. d, hl.dsp.layout("move " .. d))
+        hl.bind(mainMod .. " + SHIFT + " .. d, hl.dsp.layout("move " .. d))
     end
 else
     for _, d in ipairs(directions) do
-        hl.bind(mainMod .. " + CTRL + " .. d, hl.dsp.window.move({ direction = d }))
+        hl.bind(mainMod .. " + SHIFT + " .. d, hl.dsp.window.move({ direction = d }))
     end
 end
 
 -- Example special workspace (scratchpad)
-hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
---hl.bind(mainMod .. " + Y", hl.dsp.workspace.toggle_special("spotify"))
---hl.bind(mainMod .. " + SHIFT + Y", hl.dsp.window.move({ workspace = "special:spotify" }))
-hl.bind(mainMod .. " + T", hl.dsp.workspace.toggle_special("thunderbird"))
-hl.bind(mainMod .. " + SHIFT + T", hl.dsp.window.move({ workspace = "special:thunderbird" }))
-hl.bind(mainMod .. " + G", hl.dsp.workspace.toggle_special("thunderbird-edit"))
+hl.bind(mainMod .. " + twosuperior",         hl.dsp.workspace.toggle_special("magic"))
+hl.bind(mainMod .. " + SHIFT + twosuperior", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(mainMod .. " + M", hl.dsp.workspace.toggle_special("mail"))
+hl.bind(mainMod .. " + SHIFT + M", hl.dsp.window.move({ workspace = "special:mail" }))
+hl.bind(mainMod .. " + code:60", hl.dsp.workspace.toggle_special("mail-edit")) -- Super+/
+hl.bind(mainMod .. " + SHIFT + code:60", hl.dsp.window.move({ workspace = "special:mail-edit" })) -- super+shift+/
 
 -- Super + Échap : quitter l'espace spécial affiché
-hl.bind(mainMod .. " + A", function()
+hl.bind(mainMod .. " + Escape", function()
     local w = hl.get_active_window()
     if w and w.workspace and w.workspace.name then
         local nom = w.workspace.name:match("^special:(.+)$")
@@ -401,7 +409,7 @@ end)
 
 -- Super + V : flottant ↔ tiling ; en flottant → 60 % × 90 %, centrée
 --             en revenant au tiling, la fenêtre reprend sa place
-hl.bind(mainMod .. " + V", function()
+hl.bind(mainMod .. " + space", function()
     local avant = hl.get_active_window()
     if avant and not avant.floating then
         hl.dispatch(hl.dsp.layout("park"))          -- mémoriser sa place
@@ -445,6 +453,9 @@ hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = tr
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+
+-- Autres
+hl.bind("XF86Calculator", hl.dsp.exec_cmd("gnome-calculator"))   -- touche calculatrice
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----

@@ -502,7 +502,7 @@ hl.layout.register("mastercenter", {
         --   côtés       : ↓ / ↑ agrandit / réduit la hauteur de la fenêtre
         elseif command == "resize" then
             if not where then return true end
-            local STEP, MIN_SIDE, MIN_CENTER = 0.025, 0.1, 0.25
+            local STEP, MIN_SIDE, MIN_CENTER = 0.015, 0.1, 0.25
             local function set_widths(lw, rw)
                 if lw >= MIN_SIDE and rw >= MIN_SIDE and 1 - lw - rw >= MIN_CENTER then
                     state.left_w, state.right_w = lw, rw

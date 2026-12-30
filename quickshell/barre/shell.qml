@@ -40,6 +40,7 @@ ShellRoot {
             MenuClavier { id: menuClavier; screen: barre.modelData }
             MenuSouris { id: menuSouris; screen: barre.modelData }
             MenuNotifications { id: menuNotifications; screen: barre.modelData }
+            MenuSignal { id: menuSignal; screen: barre.modelData }
             MenuPower { id: menuPower; screen: barre.modelData }
 
             // -------------------------------------------- gauche
@@ -79,6 +80,10 @@ ShellRoot {
                 spacing: Theme.espace
 
                 // modules : en ajouter d'autres ici
+                /*Signal {
+                    visible: LecteurSignal.application !== null || LecteurSignal.fenetre !== null
+                    onMenuDemande: x => { menuSignal.centreX = x; menuSignal.ouvert = true }
+                }*/
                 Spotify {
                     id: spotify
                     Layout.fillWidth: true
