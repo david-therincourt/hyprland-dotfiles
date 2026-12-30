@@ -1,14 +1,3 @@
--- This is an example Hyprland Lua config file.
--- Refer to the wiki for more information.
--- https://wiki.hypr.land/Configuring/Start/
-
--- Please note not all available settings / options are set here.
--- For a full list, see the wiki
-
--- You can (and should!!) split this configuration into multiple files
--- Create your files separately and then require them like this:
--- require("myColors")
-
 ---------------------
 ---- MODULES --------
 ---------------------
@@ -143,7 +132,7 @@ hl.config({
             size      = 3,
             passes    = 1,
             vibrancy  = 0.1696,
-            special   = true,   -- floute derrière « magic »   ← à ajouter
+            special   = true,   -- floute derrière « magic » 
         },
 	
 	dim_inactive = true,  -- Assombrir les fenêtres inactives
@@ -343,7 +332,7 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-co
 --hl.bind("Print",           hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))         -- zone → presse-papiers
 --hl.bind("SHIFT + Print",   hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))     -- zone → annotation
 
--- Redimensionner la fenêtre active : Super + Maj + flèches
+-- Redimensionner la fenêtre active : Super + Ctrl + flèches
 local pas = 50
 for _, d in ipairs({ "left", "right", "up", "down" }) do
     local dx = (d == "right" and pas) or (d == "left" and -pas) or 0
@@ -365,13 +354,13 @@ hl.bind(mainMod .. " + S", hl.dsp.window.pseudo())         -- Pseudo window
 hl.bind(mainMod .. " + ALT + right", hl.dsp.layout("extend right"))
 hl.bind(mainMod .. " + ALT + left",  hl.dsp.layout("extend left"))
 
--- Plein écran (Super + F) et agrandi en gardant Waybar (Super + Maj + F)
+-- Plein écran (Super + F) et agrandi en gardant la barre quickshell (Super + Maj + F)
 hl.bind(mainMod .. " + F",         hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "maximized",  action = "toggle" }))
 
 -- Layout personnalisé « mastercenter » (fichier ~/.config/hypr/mastercenter.lua)
 -- Chargé seulement s'il existe : sinon on reste en dwindle, sans erreur.
--- Déplacer la fenêtre active : Super + Ctrl + flèches
+-- Déplacer la fenêtre active : Super + Shift + flèches
 -- (avec mastercenter, le layout gère lui-même le déplacement)
 local directions = { "left", "right", "up", "down" }
 
@@ -407,7 +396,7 @@ hl.bind(mainMod .. " + Escape", function()
     end
 end)
 
--- Super + V : flottant ↔ tiling ; en flottant → 60 % × 90 %, centrée
+-- Super + Espace : flottant ↔ tiling ; en flottant → 60 % × 90 %, centrée
 --             en revenant au tiling, la fenêtre reprend sa place
 hl.bind(mainMod .. " + space", function()
     local avant = hl.get_active_window()

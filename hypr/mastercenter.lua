@@ -3,39 +3,59 @@
 --
 --   | gauche |      centre      | droite |
 --
--- • Colonnes fixes : la fenêtre centrale ne bouge jamais d'elle-même.
--- • Nouvelle fenêtre : toujours au centre (new_on_center), l'ancienne
---   centrale passe sur le côté selon l'ordre de remplissage.
--- • Chaque bureau a son propre état (colonnes, largeurs, extension).
--- • swapmaster      : échange RÉEL de places avec la fenêtre centrale
---                     Relancé depuis le centre → ramène la dernière fenêtre
---                     passée au centre (pile par bureau ; les fenêtres
---                     fermées sont sautées).
--- • move <dir>      : left/right fait passer la fenêtre d'une colonne de côté
---                     à l'autre (sans toucher au centre) ; up/down la déplace
---                     dans sa colonne.
--- • split           : coupure sur demande — réserve une place vide SOUS la
---                     fenêtre active (colonne de côté). Plusieurs réservations
---                     possibles : les fenêtres ouvertes les remplissent dans
---                     l'ordre. Relancé sur la même fenêtre → annule sa réservation.
---                     Lancé depuis le centre → annule toutes les réservations.
--- • extend <dir>    : le centre recouvre la colonne de droite (ou de gauche),
---                     dont les fenêtres passent de l'autre côté. Direction
---                     opposée → retour à la normale, fenêtres remises en place.
--- • park            : mémorise la place de la fenêtre active ; quand elle
---                     revient en tiling, elle la reprend (utilisé par Super + B).
--- • flip            : inverse les colonnes gauche et droite, chaque fenêtre
---                     garde sa ligne (relancé → retour à l'état initial).
--- • resize <dir>    : redimensionne la fenêtre active (centre compris) :
---                     largeur des colonnes avec ←/→, hauteur dans une
---                     colonne de côté avec ↑/↓.
--- • Ordre de remplissage : centre, droite (state.opener), puis gauche, droite,
---   gauche… en commençant par state.first à égalité :
---   centre, droite, gauche, gauche bas, droite bas, gauche bas, …
+-- • Chaque bureau a son propre état (colonnes, largeurs, extension, pile),
+--   retrouvé d'après les fenêtres présentes ; un bureau vidé est oublié.
+-- • Largeurs par défaut : 0.30 à gauche et à droite, le centre prend le reste.
+-- • Nouvelle fenêtre : toujours au centre (new_on_center) ; l'ancienne
+--   centrale passe sur le côté selon l'ordre de remplissage ci-dessous.
+-- • Ordre de remplissage (fenêtres envoyées sur le côté) :
+--   1. une place réservée par « split », s'il y en a (la plus ancienne) ;
+--   2. centre étendu : la seule colonne de côté visible ;
+--   3. premier côté occupé : droite (state.opener) ;
+--   4. ensuite la colonne la moins remplie, la gauche à égalité (state.first).
+--   Soit : centre, droite, gauche, gauche bas, droite bas, gauche bas, …
+-- • Centre fermé : repris par la fenêtre la plus récente de la pile encore
+--   sur le côté, à défaut par la première fenêtre d'une colonne
+--   (keep_empty = false ; true laisserait le centre vide).
+-- • Pile (history) : chaque fenêtre qui quitte le centre y est empilée ;
+--   les fenêtres fermées en sont retirées.
 --
--- Activation dans hyprland.lua :
---   require("mastercenter")
---   hl.config({ general = { layout = "lua:mastercenter" } })
+-- Commandes (layout_msg) :
+-- • swapmaster      : depuis un côté → la fenêtre active prend le centre et
+--                     l'ancienne centrale prend sa place (centre vide : elle
+--                     y va simplement). Depuis le centre → ramène la fenêtre
+--                     la plus récente de la pile, qui échange avec le centre.
+-- • move <dir>      : left/right fait passer la fenêtre d'une colonne de côté
+--                     à l'autre, à la même hauteur (jamais vers une colonne
+--                     recouverte) ; up/down l'échange avec sa voisine dans la
+--                     colonne. Sans effet sur la fenêtre centrale.
+-- • split           : réserve une place vide SOUS la fenêtre active (colonne
+--                     de côté). Plusieurs réservations possibles, remplies
+--                     dans l'ordre. Relancé sur la même fenêtre → annule sa
+--                     réservation. Depuis le centre → annule toutes les
+--                     réservations.
+-- • extend <dir>    : le centre recouvre la colonne de droite (ou de gauche),
+--                     dont les fenêtres passent en bas de l'autre colonne.
+--                     Direction opposée → retour à la normale, fenêtres remises
+--                     de leur côté ; même direction → sans effet. Annule les
+--                     réservations.
+-- • park            : mémorise la place de la fenêtre active (colonne, rang) ;
+--                     quand elle revient en tiling, elle la reprend
+--                     (utilisé par Super + Espace avant de passer en flottant).
+-- • flip            : inverse les colonnes gauche et droite avec leurs
+--                     largeurs ; chaque fenêtre garde sa ligne (relancé →
+--                     retour à l'état initial).
+-- • resize <dir>    : centre      → / ← : élargit / rétrécit (pas STEP de chaque côté) ;
+--                     côté        ←/→ : déplace la bordure intérieure (pas 2 × STEP) ;
+--                     côté        ↓ / ↑ : agrandit / réduit la hauteur (± 0.25, de 0.25 à 4).
+--                     STEP = 0.015 ; minimum 0.1 par côté et 0.25 au centre.
+-- • Commande inconnue → message « mastercenter: attendu … ».
+--
+-- Activation dans hyprland.lua (dwindle reste actif si le fichier manque) :
+--   if pcall(require, "mastercenter") then
+--       hl.config({ general = { layout = "lua:mastercenter" } })
+--       -- + raccourcis swapmaster, split, move
+--   end
 
 -- Un état par bureau : chaque bureau garde ses colonnes, largeurs et extension.
 local function new_state()

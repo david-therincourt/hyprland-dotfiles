@@ -6,7 +6,7 @@ local RNOTE = "com.github.flxzt.rnote"
 local ECRAN = "DP-1"
 local TABLETTE = "wacom-intuos4-wl-pen"
 
--- Rnote : flottant, 1728×1080, centré, dans le scratchpad "magic"
+-- Rnote : flottant, 1728×1080, centré, sur le bureau courant
 hl.window_rule({
   name      = "rnote-flottant",
   match     = { class = "^(com\\.github\\.flxzt\\.rnote)$" },
