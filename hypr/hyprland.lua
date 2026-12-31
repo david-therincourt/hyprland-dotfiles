@@ -391,22 +391,22 @@ else
     end
 end
 
--- Example special workspace (scratchpad)
-hl.bind(mainMod .. " + twosuperior",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + twosuperior", hl.dsp.window.move({ workspace = "special:magic" }))
-hl.bind(mainMod .. " + M", hl.dsp.workspace.toggle_special("mail"))
-hl.bind(mainMod .. " + SHIFT + M", hl.dsp.window.move({ workspace = "special:mail" }))
-hl.bind(mainMod .. " + code:60", hl.dsp.workspace.toggle_special("mail-edit")) -- Super+/
-hl.bind(mainMod .. " + SHIFT + code:60", hl.dsp.window.move({ workspace = "special:mail-edit" })) -- super+shift+/
+-- Espaces spéciaux : Super = afficher / masquer, Super + Maj = y envoyer la fenêtre
+hl.bind(mainMod .. " + W",         hl.dsp.workspace.toggle_special("magic"))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(mainMod .. " + B",         hl.dsp.workspace.toggle_special("mail"))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.window.move({ workspace = "special:mail" }))
+hl.bind(mainMod .. " + N",         hl.dsp.workspace.toggle_special("mail-edit"))
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.window.move({ workspace = "special:mail-edit" }))
+-- Super + Y (Spotify : lancer, afficher ou masquer) est défini avec les applications
+hl.bind(mainMod .. " + SHIFT + Y", hl.dsp.window.move({ workspace = "special:spotify" }))
 
 -- Super + Échap : quitter l'espace spécial affiché
+-- (demandé à l'écran et non à la fenêtre active : fonctionne aussi si l'espace est vide)
 hl.bind(mainMod .. " + Escape", function()
-    local w = hl.get_active_window()
-    if w and w.workspace and w.workspace.name then
-        local nom = w.workspace.name:match("^special:(.+)$")
-        if nom then
-            hl.dispatch(hl.dsp.workspace.toggle_special(nom))
-        end
+    local espace = hl.get_active_special_workspace()
+    if espace and espace.name then
+        hl.dispatch(hl.dsp.workspace.toggle_special((espace.name:gsub("^special:", ""))))
     end
 end)
 

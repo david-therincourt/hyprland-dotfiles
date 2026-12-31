@@ -1,6 +1,6 @@
 // Bureaux Hyprland : les 4 premiers toujours affichés, les suivants s'ils existent
 // Clic = aller sur le bureau (Hyprland le crée au besoin)
-// « S » remplace le numéro du bureau en cours quand un espace spécial est ouvert ; clic = le refermer
+// Espace spécial ouvert : sa lettre (touche du raccourci) remplace le numéro du bureau en cours ; clic = le refermer
 import Quickshell
 import Quickshell.Hyprland
 import QtQuick
@@ -15,6 +15,10 @@ Bloc {
         if (!m) return ""
         return (speciaux[m.name] ?? m.lastIpcObject?.specialWorkspace?.name ?? "").replace(/^special:/, "")
     }
+    // touche du raccourci Hyprland de chaque espace (hyprland.lua) ; à défaut, l'initiale du nom
+    readonly property var lettres: ({ "magic": "W", "mail": "B", "mail-edit": "N", "spotify": "Y" })
+    readonly property string lettre: lettres[special] ?? special.charAt(0).toUpperCase()
+
     property var speciaux: ({})                 // par écran, tenu à jour par les événements
     Connections {
         target: Hyprland
@@ -57,7 +61,7 @@ Bloc {
 
                 Text {
                     anchors.centerIn: parent
-                    text: bureau.enSpecial ? "S" : bureau.modelData
+                    text: bureau.enSpecial ? bureaux.lettre : bureau.modelData
                     color: bureau.actif || bureau.urgent || zone.containsMouse ? Theme.clair
                          : bureau.hypr ? Theme.texte : Theme.discret
                     font.family: Theme.police

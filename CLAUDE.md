@@ -73,14 +73,14 @@ Pour la voir : `local ok, err = pcall(require, "x"); if not ok then print(err) e
 | Super + Ctrl + flèches       | redimensionner (`resize`, 50 px en flottant)                                                    |
 | Super + Alt + ← →            | `extend`                                                                                        |
 | Super + & … ç / + Maj        | bureau 1–9 / y envoyer                                                                          |
-| Super + ² / M / : (+ Maj)    | espaces `magic` / `mail` / `mail-edit` (y envoyer)                                |
+| Super + W / B / N / Y (+ Maj) | espaces `magic` / `mail` / `mail-edit` / `spotify` (y envoyer)                                 |
 | Super + Echap                | masquer l'espace spécial affiché                                                                |
 | Super + Maj + S              | capture de zone → presse-papiers                                                                |
 | Super + Maj + Retour arrière | quitter                                                                                         |
 | Ctrl + Alt + ← →             | bureau précédent / suivant                                                                      |
 | Menu / Calculatrice          | gnome-terminal / gnome-calculator                                                               |
 
-Libres avec Super seul : B, C, G, H, J, K, N, V, W, X
+Libres avec Super seul : C, G, H, J, K, M, V, X, ², :
 
 ### Layout `mastercenter.lua`
 
@@ -101,7 +101,7 @@ Libres avec Super seul : B, C, G, H, J, K, N, V, W, X
 Flottantes et centrées : portail GTK, Unison (+ dialogue « Profile Selection » `stay_focused`), Planify,
 imprimantes, nm-connection-editor, pavucontrol, System Monitor, calculatrice, Rnote (dans `wacom.lua`).
 Espaces spéciaux : Spotify → `special:spotify` (Super + Y ou pastille de la barre),
-Thunderbird → `special:mail` (Super + T ou M), rédaction → `special:mail-edit` (`dim_around`).
+Thunderbird → `special:mail` (Super + T ou B), rédaction → `special:mail-edit` (`dim_around`).
 
 ### Autres réglages notables
 
@@ -179,7 +179,7 @@ Ajouter un module :
 
 - Barre transparente, pastilles arrondies, marge au-dessus
 - Accent bleu roi, titre de l'application en orange, rendez-vous en vert
-- Quatre bureaux toujours affichés ; « S » quand un bureau spécial est ouvert
+- Quatre bureaux toujours affichés ; lettre du raccourci (W, B, N, Y) quand un espace spécial est ouvert (table `lettres` de `Bureaux.qml`)
 - Clavier, souris, imprimante et réseau dans une même pastille ; énergie et veille dans une autre ; CPU et RAM dans une troisième
 - `Debit {}` (débit réseau) est volontairement en commentaire dans `shell.qml`
 - Notifications urgentes affichées même en « Ne pas déranger » ; historique jamais écrit sur le disque
