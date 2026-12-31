@@ -294,7 +294,16 @@ hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(terminal))      -- Terminal
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))   -- File management
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(radio))         -- Radio (barre Quickshell)
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(texteditor))    -- Text editor
-hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd(browser))       -- Web browser
+-- Spotify : le lance s'il est fermé, sinon affiche ou masque son espace spécial
+hl.bind(mainMod .. " + Y", function()
+    for _, w in pairs(hl.get_windows()) do
+        if w.class and w.class:lower() == "spotify" then
+            hl.dispatch(hl.dsp.workspace.toggle_special("spotify"))
+            return
+        end
+    end
+    hl.dispatch(hl.dsp.exec_cmd(spotify))
+end)
 hl.bind(mainMod .. " + U", hl.dsp.exec_cmd(sync))          -- Sync files Unison
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd(claude))        -- Claude Desktop
 hl.bind(mainMod .. " + O", hl.dsp.exec_cmd(agenda))        -- Agenda
