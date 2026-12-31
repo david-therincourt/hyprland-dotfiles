@@ -80,7 +80,9 @@ Pour la voir : `local ok, err = pcall(require, "x"); if not ok then print(err) e
 | Ctrl + Alt + ← →             | bureau précédent / suivant                                                                      |
 | Menu / Calculatrice          | gnome-terminal / gnome-calculator                                                               |
 
-Libres avec Super seul : C, G, H, J, K, M, V, X, ², :
+Libres avec Super seul : ², :
+
+Super + X C V G H J K M : bloqués volontairement (action vide, non transmis aux applications) ; pour en réutiliser une, la retirer de la boucle dans `hyprland.lua`.
 
 ### Layout `mastercenter.lua`
 

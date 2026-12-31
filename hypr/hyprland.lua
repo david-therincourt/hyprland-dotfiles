@@ -340,6 +340,11 @@ for i = 1, 9 do
     hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
 end
 
+-- Super + X C V G H J K M : sans effet (non transmis aux applications)
+for _, touche in ipairs({ "X", "C", "V", "G", "H", "J", "K", "M" }) do
+    hl.bind(mainMod .. " + " .. touche, function() end)
+end
+
 -- Verrouillage et captures d'écran
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))   -- zone → presse-papiers
