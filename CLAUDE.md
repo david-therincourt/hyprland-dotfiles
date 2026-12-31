@@ -60,7 +60,7 @@ Pour la voir : `local ok, err = pcall(require, "x"); if not ok then print(err) e
 
 | Raccourci                    | Action                                                                                          |
 | ---------------------------- | ----------------------------------------------------------------------------------------------- |
-| Super + A Z E R T Y U I O P  | lanceur, kitty, nautilus, radio (barre), éditeur de texte, Spotify (lancer / afficher / masquer), Unison, Claude, agenda, Planify |
+| Super + A Z E R T Y U I O P  | lanceur, kitty, nautilus, radio (barre), Thunderbird et Spotify (lancer / afficher / masquer), Unison, Claude, agenda, Planify |
 | Super + Q                    | fermer                                                                                          |
 | Super + L                    | verrouiller (hyprlock)                                                                          |
 | Super + flèches / Tab        | focus / dernière fenêtre                                                                        |
@@ -101,7 +101,7 @@ Libres avec Super seul : B, C, G, H, J, K, N, V, W, X
 Flottantes et centrées : portail GTK, Unison (+ dialogue « Profile Selection » `stay_focused`), Planify,
 imprimantes, nm-connection-editor, pavucontrol, System Monitor, calculatrice, Rnote (dans `wacom.lua`).
 Espaces spéciaux : Spotify → `special:spotify` (Super + Y ou pastille de la barre),
-Thunderbird → `special:mail`, rédaction → `special:mail-edit` (`dim_around`).
+Thunderbird → `special:mail` (Super + T ou M), rédaction → `special:mail-edit` (`dim_around`).
 
 ### Autres réglages notables
 
@@ -114,7 +114,7 @@ Thunderbird → `special:mail`, rédaction → `special:mail-edit` (`dim_around`
 
 ### Points ouverts
 
-- **Thunderbird** n'a plus de raccourci de lancement (Super + M affiche seulement son espace).
+- **MarkText, Chromium et l'éditeur de texte** n'ont plus de raccourci (variables gardées dans `hyprland.lua`).
 
 ## Barre Quickshell pour Hyprland
 
