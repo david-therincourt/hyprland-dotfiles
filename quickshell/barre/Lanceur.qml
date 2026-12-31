@@ -3,7 +3,6 @@
 //   commande du raccourci : qs -c barre ipc call lanceur basculer
 //   clavier : ↑ ↓ choisir, Tab / Maj+Tab catégorie, Entrée lancer, Échap fermer
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Widgets
 import QtQuick
@@ -29,15 +28,6 @@ Surgissant {
 
     // -------------------------------------------------------------- ouverture
     property int categorie: 0
-
-    // au centre de l'écran donné, sinon de l'écran actif
-    function ouvrirAuCentre(ecran) {
-        const nom = Hyprland.focusedMonitor?.name
-        screen = ecran ?? Quickshell.screens.find(s => s.name === nom) ?? Quickshell.screens[0]
-        centreX = screen.width / 2
-        haut = Math.round((screen.height - hauteurMenu) / 2)
-        ouvert = true
-    }
 
     IpcHandler {
         target: "lanceur"

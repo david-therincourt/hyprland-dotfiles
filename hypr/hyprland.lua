@@ -37,6 +37,7 @@ local agenda      = "gnome-calendar"
 local planify     = "flatpak run io.github.alainm23.planify"
 local barre       = "qs -c barre -n"                          -- Barre quickshell
 local menu        = "qs -c barre ipc call lanceur basculer"   -- Lancer le menu seul
+local radio       = "qs -c barre ipc call radio basculer"     -- Choix de la radio, au centre
 
 -------------------
 ---- AUTOSTART ----
@@ -291,7 +292,7 @@ hl.bind("Menu", hl.dsp.exec_cmd("gnome-terminal"))   -- remplacez par votre appl
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(menu))          -- Menu
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(terminal))      -- Terminal
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))   -- File management
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(markdown))      -- Marktext
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(radio))         -- Radio (barre Quickshell)
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(texteditor))    -- Text editor
 hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd(browser))       -- Web browser
 hl.bind(mainMod .. " + U", hl.dsp.exec_cmd(sync))          -- Sync files Unison

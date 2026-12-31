@@ -1,5 +1,6 @@
 // Base des menus : couvre l'écran pour qu'un clic à côté (ou Échap) ferme le menu
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Wayland
 import QtQuick
 
@@ -12,6 +13,15 @@ PanelWindow {
     property int largeur: 200
     property int hauteurMenu: 200
     default property alias contenu: portee.data
+
+    // au centre de l'écran donné, sinon de l'écran actif
+    function ouvrirAuCentre(ecran) {
+        const nom = Hyprland.focusedMonitor?.name
+        screen = ecran ?? Quickshell.screens.find(s => s.name === nom) ?? Quickshell.screens[0]
+        centreX = screen.width / 2
+        haut = Math.round((screen.height - hauteurMenu) / 2)
+        ouvert = true
+    }
 
     onOuvertChanged: Menus.signaler(surgissant)     // ferme l'éventuel autre menu
     visible: ouvert

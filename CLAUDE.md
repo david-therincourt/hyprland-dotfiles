@@ -60,7 +60,7 @@ Pour la voir : `local ok, err = pcall(require, "x"); if not ok then print(err) e
 
 | Raccourci                    | Action                                                                                          |
 | ---------------------------- | ----------------------------------------------------------------------------------------------- |
-| Super + A Z E R T Y U I O P  | lanceur, kitty, nautilus, MarkText, éditeur de texte, Chromium, Unison, Claude, agenda, Planify |
+| Super + A Z E R T Y U I O P  | lanceur, kitty, nautilus, radio (barre), éditeur de texte, Chromium, Unison, Claude, agenda, Planify |
 | Super + Q                    | fermer                                                                                          |
 | Super + L                    | verrouiller (hyprlock)                                                                          |
 | Super + flèches / Tab        | focus / dernière fenêtre                                                                        |

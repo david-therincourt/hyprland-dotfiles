@@ -9,12 +9,20 @@
 //   [ apps | bureaux | application ]   [ date/heure ]   [ modules | tray | power ]
 
 import Quickshell
+import Quickshell.Io
 import QtQuick
 import QtQuick.Layouts
 
 ShellRoot {
     Bulles {}                               // notifications, sur l'écran actif
     Lanceur { id: lanceur }                 // un seul pour tous les écrans
+
+    // radio au centre de l'écran actif, par raccourci : qs -c barre ipc call radio basculer
+    MenuRadio { id: radioCentree }
+    IpcHandler {
+        target: "radio"
+        function basculer(): void { if (radioCentree.ouvert) radioCentree.ouvert = false; else radioCentree.ouvrirAuCentre() }
+    }
 
     Variants {
         model: Quickshell.screens           // une barre par écran
