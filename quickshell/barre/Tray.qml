@@ -1,4 +1,5 @@
 // Zone de notification : clic gauche = ouvrir, milieu = action secondaire, droit = menu
+import Quickshell
 import Quickshell.Services.SystemTray
 import Quickshell.Widgets
 import QtQuick
@@ -22,6 +23,27 @@ Bloc {
         return n >= 75 ? "wifi3" : n >= 50 ? "wifi2" : n >= 25 ? "wifi1" : "wifi0"
     }
 
+    // en demande d'attention, l'image fournie est souvent vide, sans moyen de le vérifier
+    function douteuse(item) { return item.status === Status.NeedsAttention && !/^image:\/\/icon\/./.test(item.icon) }
+
+    // Icône à afficher. Certaines applications (Solaar…) donnent un nom absent du thème,
+    // ou aucun nom quand elles demandent l'attention : on prend alors l'icône de l'application.
+    // Renvoie { source, sombre } ; source = "" si rien ne convient.
+    function iconeDe(item) {
+        const source = douteuse(item) ? "" : item.icon
+        const nom = source.startsWith("image://icon/") ? source.slice(13) : null     // null : image fournie par l'application
+        if (source !== "" && (nom === null || nom.startsWith("/") || nom.includes("?path=") || (nom !== "" && Quickshell.hasThemeIcon(nom))))
+            return { source: source, sombre: nom !== null && /-symbolic$/.test(nom.split("?")[0]) }
+
+        const court = item.id.toLowerCase().replace(/^indicator-|-indicator$|_status_icon_\d+$/g, "")
+        for (const essai of [court, item.title.toLowerCase(), DesktopEntries.heuristicLookup(court)?.icon]) {
+            const chemin = essai ? Quickshell.iconPath(essai, true) : ""
+            if (chemin !== "") return { source: chemin, sombre: false }
+        }
+        const symbole = nom ? Quickshell.iconPath(nom + "-symbolic", true) : ""
+        return { source: symbole, sombre: symbole !== "" }
+    }
+
     Repeater {
         model: SystemTray.items
 
@@ -29,13 +51,31 @@ Bloc {
             id: icone
             required property var modelData
             readonly property string reseau: tray.iconeReseau(modelData)
+            readonly property bool douteuse: tray.douteuse(modelData)
+            property var precedente: null       // dernière icône sûre, gardée pendant une demande d'attention
+            readonly property var image: douteuse && precedente ? precedente : tray.iconeDe(modelData)
+            onImageChanged: Qt.callLater(retenir)       // l'image change juste avant l'état : attendre les deux
+            function retenir() { if (!douteuse) precedente = image }
             implicitWidth: 18
             implicitHeight: 18
 
+            Rectangle {     // fond clair : les icônes « symbolic » sont presque noires
+                anchors.fill: parent
+                visible: icone.reseau === "" && icone.image.sombre
+                radius: 4
+                color: Theme.texte
+            }
             IconImage {
                 anchors.fill: parent
-                visible: icone.reseau === ""
-                source: icone.modelData.icon
+                anchors.margins: icone.image.sombre ? 2 : 0
+                visible: icone.reseau === "" && icone.image.source !== ""
+                source: icone.image.source
+            }
+            Icone {     // aucune icône trouvée
+                visible: icone.reseau === "" && icone.image.source === ""
+                nom: "fenetre"
+                cote: 18
+                couleur: Theme.discret
             }
             Icone {     // arcs éteints derrière le niveau de signal
                 visible: icone.reseau.startsWith("wifi")
