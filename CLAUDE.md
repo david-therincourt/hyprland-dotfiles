@@ -61,6 +61,7 @@ Pour la voir : `local ok, err = pcall(require, "x"); if not ok then print(err) e
 | Raccourci                    | Action                                                                                          |
 | ---------------------------- | ----------------------------------------------------------------------------------------------- |
 | Super + A Z E R T Y U I O P  | lanceur, kitty, nautilus, radio (barre), Thunderbird et Spotify (lancer / afficher / masquer), Unison, Claude, agenda, Planify |
+| Super + B / W                | Bitwarden / Brave                                                                               |
 | Super + Q                    | fermer                                                                                          |
 | Touche Lock PC (Solaar)      | verrouiller (hyprlock)                                                                          |
 | Super + flèches / Tab        | focus / dernière fenêtre                                                                        |
@@ -79,9 +80,9 @@ Pour la voir : `local ok, err = pcall(require, "x"); if not ok then print(err) e
 | Ctrl + Alt + ← →             | bureau précédent / suivant                                                                      |
 | Menu / Calculatrice          | gnome-terminal / gnome-calculator                                                               |
 
-Libres avec Super seul : W, ², :
+Libres avec Super seul : ², :
 
-Super + X C V G H J K B N : bloqués volontairement (action vide, non transmis aux applications) ; pour en réutiliser une, la retirer de la boucle dans `hyprland.lua`.
+Super + X C V G H J K N : bloqués volontairement (action vide, non transmis aux applications) ; pour en réutiliser une, la retirer de la boucle dans `hyprland.lua`.
 
 ### Layout `mastercenter.lua`
 

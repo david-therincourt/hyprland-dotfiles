@@ -35,6 +35,8 @@ local spotify     = "flatpak run com.spotify.Client"
 local claude      = "claude-desktop"
 local agenda      = "gnome-calendar"
 local planify     = "flatpak run io.github.alainm23.planify"
+local bitwarden   = "flatpak run com.bitwarden.desktop"
+local brave       = "flatpak run com.brave.Browser"
 local barre       = "qs -c barre -n"                          -- Barre quickshell
 local menu        = "qs -c barre ipc call lanceur basculer"   -- Lancer le menu seul
 local radio       = "qs -c barre ipc call radio basculer"     -- Choix de la radio, au centre
@@ -314,6 +316,8 @@ hl.bind(mainMod .. " + U", hl.dsp.exec_cmd(sync))          -- Sync files Unison
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd(claude))        -- Claude Desktop
 hl.bind(mainMod .. " + O", hl.dsp.exec_cmd(agenda))        -- Agenda
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(planify))       -- Planify (tâches)
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(bitwarden))     -- Bitwarden (mots de passe)
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(brave))         -- Brave (navigateur)
 
 -- Inversion colonnes gauche/droite
 hl.bind(mainMod .. " + code:94",         hl.dsp.layout("flip"))   -- touche < >
@@ -342,8 +346,8 @@ for i = 1, 9 do
     hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
 end
 
--- Super + X C V G H J K B N : sans effet (non transmis aux applications)
-for _, touche in ipairs({ "X", "C", "V", "G", "H", "J", "K", "B", "N" }) do
+-- Super + X C V G H J K N : sans effet (non transmis aux applications)
+for _, touche in ipairs({ "X", "C", "V", "G", "H", "J", "K", "N" }) do
     hl.bind(mainMod .. " + " .. touche, function() end)
 end
 
