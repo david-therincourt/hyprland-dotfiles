@@ -342,8 +342,8 @@ for i = 1, 9 do
     hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
 end
 
--- Super + X C V G H J K M : sans effet (non transmis aux applications)
-for _, touche in ipairs({ "X", "C", "V", "G", "H", "J", "K", "M" }) do
+-- Super + X C V G H J K B N : sans effet (non transmis aux applications)
+for _, touche in ipairs({ "X", "C", "V", "G", "H", "J", "K", "B", "N" }) do
     hl.bind(mainMod .. " + " .. touche, function() end)
 end
 
@@ -368,7 +368,7 @@ for _, d in ipairs({ "left", "right", "up", "down" }) do
 end
 
 --hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))   -- dwindle only
-hl.bind(mainMod .. " + S", hl.dsp.window.pseudo())         -- Pseudo window
+--hl.bind(mainMod .. " + S", hl.dsp.window.pseudo())         -- Pseudo window (Super + S sert à l'espace « magic »)
 
 -- Redimensionnement de la fenetre master
 hl.bind(mainMod .. " + ALT + right", hl.dsp.layout("extend right"))
@@ -398,12 +398,12 @@ else
 end
 
 -- Espaces spéciaux : Super = afficher / masquer, Super + Maj = y envoyer la fenêtre
-hl.bind(mainMod .. " + W",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + W", hl.dsp.window.move({ workspace = "special:magic" }))
-hl.bind(mainMod .. " + B",         hl.dsp.workspace.toggle_special("mail"))
-hl.bind(mainMod .. " + SHIFT + B", hl.dsp.window.move({ workspace = "special:mail" }))
-hl.bind(mainMod .. " + N",         hl.dsp.workspace.toggle_special("mail-edit"))
-hl.bind(mainMod .. " + SHIFT + N", hl.dsp.window.move({ workspace = "special:mail-edit" }))
+hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(mainMod .. " + M",         hl.dsp.workspace.toggle_special("mail"))
+hl.bind(mainMod .. " + SHIFT + M", hl.dsp.window.move({ workspace = "special:mail" }))
+hl.bind(mainMod .. " + L",         hl.dsp.workspace.toggle_special("mail-edit"))
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.move({ workspace = "special:mail-edit" }))
 -- Super + Y (Spotify : lancer, afficher ou masquer) est défini avec les applications
 hl.bind(mainMod .. " + SHIFT + Y", hl.dsp.window.move({ workspace = "special:spotify" }))
 

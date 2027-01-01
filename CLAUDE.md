@@ -62,27 +62,26 @@ Pour la voir : `local ok, err = pcall(require, "x"); if not ok then print(err) e
 | ---------------------------- | ----------------------------------------------------------------------------------------------- |
 | Super + A Z E R T Y U I O P  | lanceur, kitty, nautilus, radio (barre), Thunderbird et Spotify (lancer / afficher / masquer), Unison, Claude, agenda, Planify |
 | Super + Q                    | fermer                                                                                          |
-| Super + L                    | verrouiller (hyprlock)                                                                          |
+| Touche Lock PC (Solaar)      | verrouiller (hyprlock)                                                                          |
 | Super + flèches / Tab        | focus / dernière fenêtre                                                                        |
 | Super + Maj + Tab            | fenêtre flottante suivante                                                                      |
 | Super + Espace               | flottant 60 %×90 % centré ↔ retour à sa place (`park`)                                          |
 | Super + F / Super + Maj + F  | plein écran / agrandi                                                                           |
-| Super + S                    | pseudo-tiling                                                                                   |
 | Super + Entrée / D / <       | swapmaster / split / flip                                                                       |
 | Super + Maj + flèches        | déplacer (`move`)                                                                               |
 | Super + Ctrl + flèches       | redimensionner (`resize`, 50 px en flottant)                                                    |
 | Super + Alt + ← →            | `extend`                                                                                        |
 | Super + & … ç / + Maj        | bureau 1–9 / y envoyer                                                                          |
-| Super + W / B / N / Y (+ Maj) | espaces `magic` / `mail` / `mail-edit` / `spotify` (y envoyer)                                 |
+| Super + S / M / L / Y (+ Maj) | espaces `magic` / `mail` / `mail-edit` / `spotify` (y envoyer)                                 |
 | Super + Echap                | masquer l'espace spécial affiché                                                                |
-| Super + Maj + S              | capture de zone → presse-papiers                                                                |
+| Touche Snipping Tool (Solaar) | capture de zone → presse-papiers                                                               |
 | Super + Maj + Retour arrière | quitter                                                                                         |
 | Ctrl + Alt + ← →             | bureau précédent / suivant                                                                      |
 | Menu / Calculatrice          | gnome-terminal / gnome-calculator                                                               |
 
-Libres avec Super seul : ², :
+Libres avec Super seul : W, ², :
 
-Super + X C V G H J K M : bloqués volontairement (action vide, non transmis aux applications) ; pour en réutiliser une, la retirer de la boucle dans `hyprland.lua`.
+Super + X C V G H J K B N : bloqués volontairement (action vide, non transmis aux applications) ; pour en réutiliser une, la retirer de la boucle dans `hyprland.lua`.
 
 ### Layout `mastercenter.lua`
 
@@ -103,7 +102,7 @@ Super + X C V G H J K M : bloqués volontairement (action vide, non transmis aux
 Flottantes et centrées : portail GTK, Unison (+ dialogue « Profile Selection » `stay_focused`), Planify,
 imprimantes, nm-connection-editor, pavucontrol, System Monitor, calculatrice, Rnote (dans `wacom.lua`).
 Espaces spéciaux : Spotify → `special:spotify` (Super + Y ou pastille de la barre),
-Thunderbird → `special:mail` (Super + T ou B), rédaction → `special:mail-edit` (`dim_around`).
+Thunderbird → `special:mail` (Super + T ou M), rédaction → `special:mail-edit` (`dim_around`).
 
 ### Autres réglages notables
 
@@ -181,7 +180,7 @@ Ajouter un module :
 
 - Barre transparente, pastilles arrondies, marge au-dessus
 - Accent bleu roi, titre de l'application en orange, rendez-vous en vert
-- Quatre bureaux toujours affichés ; lettre du raccourci (W, B, N, Y) quand un espace spécial est ouvert (table `lettres` de `Bureaux.qml`)
+- Quatre bureaux toujours affichés ; lettre du raccourci (S, M, L, Y) quand un espace spécial est ouvert (table `lettres` de `Bureaux.qml`)
 - Clavier, souris, imprimante et réseau dans une même pastille ; énergie et veille dans une autre ; CPU et RAM dans une troisième
 - `Debit {}` (débit réseau) est volontairement en commentaire dans `shell.qml`
 - Notifications urgentes affichées même en « Ne pas déranger » ; historique jamais écrit sur le disque

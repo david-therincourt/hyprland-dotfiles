@@ -16,7 +16,7 @@ Bloc {
         return (speciaux[m.name] ?? m.lastIpcObject?.specialWorkspace?.name ?? "").replace(/^special:/, "")
     }
     // touche du raccourci Hyprland de chaque espace (hyprland.lua) ; à défaut, l'initiale du nom
-    readonly property var lettres: ({ "magic": "W", "mail": "B", "mail-edit": "N", "spotify": "Y" })
+    readonly property var lettres: ({ "magic": "S", "mail": "M", "mail-edit": "L", "spotify": "Y" })
     readonly property string lettre: lettres[special] ?? special.charAt(0).toUpperCase()
 
     property var speciaux: ({})                 // par écran, tenu à jour par les événements
