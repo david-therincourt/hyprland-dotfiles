@@ -56,7 +56,9 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd(barre)                                     -- quickshell barre
   hl.exec_cmd("busctl call org.freedesktop.Accounts /org/freedesktop/Accounts/User$(id -u) org.freedesktop.Accounts.User SetSession s gnome") -- GDM à Gnome par défaut
   hl.exec_cmd("gsettings set org.gnome.desktop.wm.preferences button-layout ':'")   -- pas de boutons de fenêtre
+  hl.exec_cmd("solaar --window=hide") -- Gestion de touche Snipping Tool et Look PC par Solaar
 end)
+
 
 hl.on("hyprland.shutdown", function()
   os.execute([[gsettings set org.gnome.desktop.wm.preferences button-layout "appmenu:minimize,maximize,close"]])
@@ -345,11 +347,10 @@ for _, touche in ipairs({ "X", "C", "V", "G", "H", "J", "K", "M" }) do
     hl.bind(mainMod .. " + " .. touche, function() end)
 end
 
--- Verrouillage et captures d'écran
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))   -- zone → presse-papiers
---hl.bind("Print",           hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))         -- zone → presse-papiers
---hl.bind("SHIFT + Print",   hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))     -- zone → annotation
+-- Verrouillage et captures d'écran (DESACTIVER CAR GERER PAR SOLAAR)
+--hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
+--hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))   -- zone → presse-papiers
+
 
 -- Redimensionner la fenêtre active : Super + Ctrl + flèches
 local pas = 50

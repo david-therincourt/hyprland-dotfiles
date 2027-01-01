@@ -1,0 +1,8 @@
+%YAML 1.3
+---
+- Key: [Snipping Tool, pressed]
+- Execute: [sh, -c, 'g=$(slurp) && grim -g "$g" - | wl-copy']
+---
+- Key: [Lock PC, pressed]
+- Execute: [sh, -c, 'pidof hyprlock || hyprlock']
+...
