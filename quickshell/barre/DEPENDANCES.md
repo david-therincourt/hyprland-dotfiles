@@ -27,6 +27,10 @@ Les icônes de la barre sont dessinées dans `Icone.qml` : aucune Nerd Font n'es
 | Profil d'énergie | `power-profiles-daemon` | `ProfilEnergie.qml`, `MenuProfil.qml` | Le choix est sans effet |
 | Réseau, Wi-Fi et VPN | `network-manager`, `iproute2` | `EtatReseau.qml`, `Reseau.qml`, `MenuReseau.qml` | Ni Wi-Fi ni VPN ; seule la connexion est affichée |
 | Configuration du réseau | `network-manager-gnome` (`nm-connection-editor`) | `MenuReseau.qml` | Ligne grisée dans le menu |
+| Clés et disques USB | `udisks2` | `Disques.qml`, `Disque.qml`, `MenuDisques.qml` | État affiché, mais ni montage, ni démontage, ni déverrouillage (LUKS) |
+| Mot de passe des disques chiffrés retenu | `libsecret-tools` (`secret-tool`), `gnome-keyring` | `Disques.qml`, `MenuDisques.qml` | « Retenir » grisé, mot de passe à saisir à chaque fois |
+| Ouverture des clés et disques | `nautilus` | `Disques.qml` | Le dossier ne s'ouvre pas |
+| Volume occupé : nom du programme | `psmisc` (`fuser`) | `Disques.qml` | Message d'erreur sans le nom du programme |
 | Imprimante | `cups`, `cups-client` | `Impression.qml` | Pastille rouge « CUPS arrêté » |
 | Configuration de l'imprimante | `system-config-printer` | `MenuImprimante.qml` | Ligne grisée dans le menu |
 | Agenda | `gnome-calendar` | `MenuHorloge.qml` | Ligne grisée dans le menu |
@@ -50,6 +54,7 @@ CPU, RAM et débit réseau sont lus dans `/proc`. Veille, redémarrage et arrêt
 sudo apt install fonts-dejavu-core adwaita-icon-theme pipewire wireplumber pipewire-bin \
     mpv pavucontrol gnome-system-monitor power-profiles-daemon network-manager-gnome solaar upower \
     cups cups-client system-config-printer \
+    udisks2 nautilus psmisc libsecret-tools gnome-keyring \
     gnome-calendar evolution-data-server gir1.2-ecal-2.0 python3-gi \
     libnotify-bin sound-theme-freedesktop
 ```
@@ -108,6 +113,7 @@ Ce bloc liste les commandes manquantes. S'il n'affiche rien, tout est présent.
 
 ```bash
 for c in qs mpv pavucontrol gnome-system-monitor powerprofilesctl nmcli ip nm-connection-editor solaar lpstat system-config-printer \
+         udisksctl nautilus fuser secret-tool \
          gnome-calendar python3 notify-send pw-play hyprlock hypridle x-terminal-emulator; do
     command -v "$c" >/dev/null || echo "manquant : $c"
 done

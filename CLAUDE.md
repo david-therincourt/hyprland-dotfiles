@@ -183,6 +183,7 @@ Ajouter un module :
 - Accent bleu roi, titre de l'application en orange, rendez-vous en vert
 - Quatre bureaux toujours affichés ; lettre du raccourci (S, M, L, Y) quand un espace spécial est ouvert (table `lettres` de `Bureaux.qml`)
 - Clavier, souris, imprimante et réseau dans une même pastille ; énergie et veille dans une autre ; CPU et RAM dans une troisième
+- Clés et disques USB dans une pastille séparée, visible si un support est branché ; « Éjecter » seulement pour les disques non amovibles (`RM=0`)
 - `Debit {}` (débit réseau) est volontairement en commentaire dans `shell.qml`
 - Notifications urgentes affichées même en « Ne pas déranger » ; historique jamais écrit sur le disque
 
@@ -195,3 +196,5 @@ Ajouter un module :
 - **État à garder au rechargement :** `PersistentProperties`. D'une session à l'autre : `FileView` et `Quickshell.statePath()`.
 - **Applications Flatpak :** la classe de fenêtre est l'identifiant complet, par exemple `org.signal.Signal`.
 - **Solaar** doit tourner pour réappliquer les réglages Logitech. Les noms des appareils sont dans `Logitech.qml`.
+- **Disques USB (`Disques.qml`) :** garder `NAME` dans les colonnes de `lsblk`, sinon la liste est plate et le disque système n'est plus écarté. Ne pas se fier à `ROTA` : des clés et lecteurs de cartes s'y déclarent rotatifs. Le mot de passe d'un volume chiffré passe par l'entrée standard de `udisksctl`, jamais en argument ni dans un journal. Il n'est enregistré que dans le trousseau GNOME (`secret-tool`, attribut `gvfs-luks-uuid` comme Nautilus), si l'utilisateur choisit « Retenir ».
+- **QML :** `final` est un mot réservé et `flatMap` n'existe pas ; une erreur dans un singleton bloque toute la barre.

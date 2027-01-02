@@ -40,6 +40,7 @@ ShellRoot {
             MenuRadio { id: menuRadio; screen: barre.modelData }
             MenuVolume { id: menuVolume; screen: barre.modelData }
             MenuProfil { id: menuProfil; screen: barre.modelData }
+            MenuDisques { id: menuDisques; screen: barre.modelData }
             MenuImprimante { id: menuImprimante; screen: barre.modelData }
             MenuCalendrier { id: menuCalendrier; screen: barre.modelData }
             MenuHorloge { id: menuHorloge; screen: barre.modelData }
@@ -115,6 +116,7 @@ ShellRoot {
                     onProfilDemande: x => { menuProfil.centreX = x; menuProfil.ouvert = true }
                     onVeilleDemandee: x => { menuVeille.centreX = x; menuVeille.ouvert = true }
                 }
+                Disque { onMenuDemande: x => { menuDisques.centreX = x; menuDisques.ouvert = true } }
                 Appareils {
                     onClavierDemande: x => { menuClavier.centreX = x; menuClavier.ouvert = true }
                     onSourisDemandee: x => { menuSouris.centreX = x; menuSouris.ouvert = true }

@@ -37,6 +37,7 @@ Singleton {
     readonly property color veille:   "#fab387"     // quand la veille est bloquée
     readonly property color clavier:  "#fab387"     // orange clair
     readonly property color souris:   "#f5c2e7"     // rose clair
+    readonly property color disque:   "#b4befe"     // clé ou disque USB monté
     readonly property color imprimante: "#89dceb"   // au repos
     readonly property color pause:    "#f9e2af"     // fond de la pastille : imprimante en pause
     readonly property color reseau:   "#89b4fa"

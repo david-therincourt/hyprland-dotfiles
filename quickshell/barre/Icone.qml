@@ -32,6 +32,8 @@ Image {
         "suivant": "M5 5l10 7l-10 7z M19 5v14",
         "fenetre": "M3 5h18v14h-18z M3 9h18",
         "imprimante": "M7 9v-6h10v6 M7 17h-4v-8h18v8h-4 M7 14h10v7h-10z",
+        "disque": "M5 4h14l2 10v6h-18v-6z M3 14h18 M17 17h.01 M13 17h.01",
+        "dossier": "M3 6h6l2 3h10v10h-18z",
         "croix": "M6 6l12 12 M18 6l-12 12",
         "alerte": "M12 4l9.5 16h-19z M12 10v4 M12 17h.01",
         "agenda": "M4 5h16v15h-16z M4 10h16 M8 3v4 M16 3v4",
